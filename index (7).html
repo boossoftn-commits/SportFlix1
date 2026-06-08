@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2322170828626922"
+     crossorigin="anonymous"></script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sportflix Premium | جدول المباريات والبث المباشر</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: #060813;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND LIGHTS - NEON RED GLOW EFFECT */
+body::before {
+    content: "";
+    position: fixed;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.15) 0%, transparent 70%);
+    top: -200px;
+    left: -150px;
+    filter: blur(90px);
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(239, 68, 68, 0.1) 0%, transparent 70%);
+    bottom: -200px;
+    right: -150px;
+    filter: blur(100px);
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+/* TOPBAR */
+.topbar {
+    padding: 15px 25px;
+    background: rgba(6, 8, 19, 0.85);
+    backdrop-filter: blur(12px);
+    position: fixed;
+    width: 100%;
+    z-index: 10;
+    border-bottom: 1px solid rgba(239, 68, 68, 0.15);
+    box-sizing: border-box;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    color: #ef4444;
+    text-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+}
+
+/* HERO */
+.hero {
+    height: 40vh;
+    background: url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=1470') center/cover;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, #060813 15%, transparent);
+}
+
+.hero-content {
+    position: relative;
+    padding: 25px;
+    max-width: 600px;
+    z-index: 2;
+}
+
+.hero h1 {
+    font-size: 28px;
+    margin: 0;
+    font-weight: 900;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+}
+
+/* MAIN LAYOUT (PLAYER + SCHEDULE) */
+.main-layout {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    max-width: 1300px;
+    margin: auto;
+    padding: 20px;
+    margin-top: -30px;
+    position: relative;
+    z-index: 5;
+}
+
+.player-column {
+    flex: 2.3;
+    display: flex;
+    flex-direction: column;
+}
+
+.player {
+    width: 100%;
+    height: 500px;
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    box-shadow: 0 0 35px rgba(239, 68, 68, 0.15);
+}
+
+.player iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* COMPACT VERTICAL MATCH SCHEDULE */
+.schedule-column {
+    flex: 1;
+    background: rgba(11, 14, 31, 0.8);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: 16px;
+    padding: 15px;
+    box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    height: 500px;
+    box-sizing: border-box;
+}
+
+.schedule-header {
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    border-bottom: 1px solid rgba(239, 68, 68, 0.2);
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.schedule-header span {
+    color: #ef4444;
+    text-shadow: 0 0 8px rgba(239, 68, 68, 0.4);
+}
+
+.match-list {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding-left: 5px;
+}
+
+/* Custom Scrollbar for Schedule */
+.match-list::-webkit-scrollbar { width: 5px; }
+.match-list::-webkit-scrollbar-track { background: transparent; }
+.match-list::-webkit-scrollbar-thumb { background: rgba(239, 68, 68, 0.3); border-radius: 10px; }
+
+.match-item {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.2s;
+}
+
+.match-item:hover {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.03);
+}
+
+.match-teams {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+}
+
+.match-team {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.match-team img {
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+}
+
+.match-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    font-size: 12px;
+    color: #a0aec0;
+}
+
+.match-time {
+    color: #ef4444;
+    font-weight: 900;
+    font-family: monospace;
+}
+
+.match-status {
+    font-size: 10px;
+    background: rgba(255,255,255,0.05);
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-top: 4px;
+}
+
+.match-status.live {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    font-weight: bold;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+/* CHANNELS SECTION */
+.section-title {
+    padding: 0 15px;
+    margin-top: 40px;
+    font-size: 19px;
+    color: #ffffff;
+    font-weight: 700;
+    border-right: 4px solid #ef4444;
+    margin-right: 20px;
+    text-shadow: 0 0 8px rgba(239, 68, 68, 0.3);
+}
+
+.channels {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+    padding: 20px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(8px);
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.04);
+    box-shadow: 0 0 25px rgba(239, 68, 68, 0.3);
+}
+
+.num {
+    font-size: 13px;
+    font-weight: 900;
+    color: #ef4444;
+    margin-bottom: 4px;
+}
+
+/* AI CHATBOT WIDGET */
+.ai-widget {
+    position: fixed;
+    bottom: 85px;
+    left: 20px;
+    z-index: 1000;
+    direction: ltr;
+}
+
+.ai-button {
+    width: 55px;
+    height: 55px;
+    background: #ef4444;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.5);
+    transition: 0.3s;
+}
+
+.ai-button:hover { transform: scale(1.1); }
+
+.ai-box {
+    position: absolute;
+    bottom: 70px;
+    left: 0;
+    width: 300px;
+    height: 380px;
+    background: #0b0e1f;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    direction: rtl;
+}
+
+.ai-header { background: #ef4444; padding: 12px; font-weight: bold; }
+.ai-messages { flex: 1; padding: 10px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+.msg { padding: 8px 12px; border-radius: 10px; max-width: 80%; }
+.msg.bot { background: rgba(255,255,255,0.05); align-self: flex-start; border: 1px solid rgba(255,255,255,0.1); }
+.msg.user { background: #ef4444; color: white; align-self: flex-end; }
+.ai-input-area { display: flex; border-top: 1px solid rgba(255,255,255,0.1); }
+.ai-input-area input { flex: 1; background: transparent; border: none; padding: 12px; color: white; outline: none; font-family: 'Cairo'; }
+.ai-input-area button { background: #ef4444; border: none; color: white; padding: 0 15px; cursor: pointer; }
+
+/* RESPONSIVE DESIGN FOR SMARTPHONES */
+@media (max-width: 900px) {
+    .main-layout {
+        flex-direction: column;
+        padding: 10px;
+    }
+    .player {
+        height: 240px;
+    }
+    .schedule-column {
+        height: 400px;
+    }
+    .channels {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 10px;
+        padding: 10px;
+    }
+    .card { padding: 10px; font-size: 13px; }
+    .hero h1 { font-size: 20px; }
+}
+
+/* SECTIONS & FOOTER */
+.page-section {
+    padding: 30px 20px;
+    margin: 25px auto;
+    background: rgba(255, 255, 255, 0.01);
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    max-width: 1200px;
+    border-radius: 8px;
+}
+.page-section h2 { color: #ef4444; margin-top: 0; }
+.footer-social { margin-top: 50px; padding: 35px 20px; text-align: center; border-top: 1px solid rgba(239, 68, 68, 0.15); background: rgba(6, 8, 19, 0.8); }
+.footer-social a { display: inline-block; margin: 8px; padding: 10px 18px; border-radius: 10px; text-decoration: none; color: #fff; font-weight: bold; border: 1px solid rgba(255, 255, 255, 0.05); background: rgba(255, 255, 255, 0.02); }
+.footer-social a:hover { border-color: #ef4444; box-shadow: 0 0 20px rgba(239, 68, 68, 0.4); }
+.scroll-top { position: fixed; bottom: 20px; left: 20px; width: 45px; height: 45px; background: #ef4444; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 22px; font-weight: bold; border-radius: 50%; cursor: pointer; z-index: 999; }
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="logo">Sportflix</div>
+</div>
+
+<div class="hero">
+    <div class="hero-content">
+        <h1>🔥 جدول مباريات اليوم والبث المباشر الحصري</h1>
+    </div>
+</div>
+
+<div class="main-layout">
+    <div class="player-column" id="playerBox">
+        <div class="player">
+            <iframe id="mainPlayer" src="https://dlhd.pk/player/stream-91.php" allow="fullscreen" allowfullscreen></iframe>
+        </div>
+    </div>
+    
+    <div class="schedule-column">
+        <div class="schedule-header">📅 مباريات <span>اليوم المباشرة</span></div>
+        <div class="match-list" id="matchListContainer">
+            </div>
+    </div>
+</div>
+
+<div class="section-title">🥊 قنوات بث بطولات القتال المباشر UFC & WWE</div>
+<div class="channels">
+    <div class="card" onclick="changeChannel('UFC Main Event HD', 'https://dlhd.pk/player/stream-61.php')"><div class="num">LIVE</div> UFC Main Event</div>
+    <div class="card" onclick="changeChannel('UFC Fight Pass TV', 'https://dlhd.pk/player/stream-62.php')"><div class="num">LIVE</div> UFC Fight Pass</div>
+    <div class="card" onclick="changeChannel('WWE Network Live', 'https://dlhd.pk/player/stream-63.php')"><div class="num">LIVE</div> WWE Network</div>
+</div>
+
+<div class="section-title">🇶🇦 باقة قنوات قطر الرياضية (beIN SPORTS الكاملة)</div>
+<div class="channels">
+    <div class="card" onclick="changeChannel('beIN Sports 1 HD', 'https://dlhd.pk/player/stream-91.php')"><div class="num">🇶🇦 01</div> beIN Sports 1</div>
+    <div class="card" onclick="changeChannel('beIN Sports 2 HD', 'https://dlhd.pk/player/stream-92.php')"><div class="num">🇶🇦 02</div> beIN Sports 2</div>
+    <div class="card" onclick="changeChannel('beIN Sports 3 HD', 'https://dlhd.pk/player/stream-93.php')"><div class="num">🇶🇦 03</div> beIN Sports 3</div>
+    <div class="card" onclick="changeChannel('beIN Sports 4 HD', 'https://dlhd.pk/player/stream-94.php')"><div class="num">🇶🇦 04</div> beIN Sports 4</div>
+    <div class="card" onclick="changeChannel('beIN Sports 5 HD', 'https://dlhd.pk/player/stream-95.php')"><div class="num">🇶🇦 05</div> beIN Sports 5</div>
+    <div class="card" onclick="changeChannel('beIN Sports 6 HD', 'https://dlhd.pk/player/stream-96.php')"><div class="num">🇶🇦 06</div> beIN Sports 6</div>
+    <div class="card" onclick="changeChannel('beIN Sports 7 HD', 'https://dlhd.pk/player/stream-97.php')"><div class="num">🇶🇦 07</div> beIN Sports 7</div>
+    <div class="card" onclick="changeChannel('beIN Sports 8 HD', 'https://dlhd.pk/player/stream-98.php')"><div class="num">🇶🇦 08</div> beIN Sports 8</div>
+    <div class="card" onclick="changeChannel('beIN Sports 9 HD', 'https://dlhd.pk/player/stream-99.php')"><div class="num">🇶🇦 09</div> beIN Sports 9</div>
+    <div class="card" onclick="changeChannel('beIN Sports 10 HD', 'https://dlhd.pk/player/stream-100.php')"><div class="num">🇶🇦 10</div> beIN Sports 10</div>
+</div>
+
+<div class="section-title">🇦🇪 باقة قنوات الإمارات الرياضية (AD SPORTS)</div>
+<div class="channels">
+    <div class="card" onclick="changeChannel('AD Sports 1 HD', 'https://dlhd.pk/player/stream-51.php')"><div class="num">🇦🇪 01</div> أبوظبي الرياضية 1</div>
+    <div class="card" onclick="changeChannel('AD Sports 2 HD', 'https://dlhd.pk/player/stream-52.php')"><div class="num">🇦🇪 02</div> أبوظبي الرياضية 2</div>
+    <div class="card" onclick="changeChannel('Dubai Sports HD', 'https://dlhd.pk/player/stream-53.php')"><div class="num">🇦🇪 03</div> دبي الرياضية</div>
+</div>
+
+<div class="section-title">🇩🇿 باقة القنوات الجزائرية الناقلة</div>
+<div class="channels">
+    <div class="card" onclick="changeChannel('Algeria 1 الأرضية', 'https://dlhd.pk/player/stream-115.php')"><div class="num">🇩🇿 01</div> الجزائرية الأرضية</div>
+    <div class="card" onclick="changeChannel('Algeria 6 الشبابية', 'https://dlhd.pk/player/stream-116.php')"><div class="num">🇩🇿 02</div> الشبابية السادسة</div>
+</div>
+
+<div class="section-title">🇲🇦 باقة القنوات المغربية الرياضية</div>
+<div class="channels">
+    <div class="card" onclick="changeChannel('Arryadia HD المغربية', 'https://dlhd.pk/player/stream-118.php')"><div class="num">🇲🇦 01</div> الرياضية المغربية</div>
+    <div class="card" onclick="changeChannel('Tamazight', 'https://dlhd.pk/player/stream-119.php')"><div class="num">🇲🇦 02</div> تمازيغت الرياضية</div>
+</div>
+
+<div class="section-title">🇹🇳 باقة القنوات التونسية للمباريات</div>
+<div class="channels">
+    <div class="card" onclick="changeChannel('Tunisia Watania 1', 'https://dlhd.pk/player/stream-121.php')"><div class="num">🇹🇳 01</div> الوطنية التونسية 1</div>
+    <div class="card" onclick="changeChannel('Tunisia Watania 2', 'https://dlhd.pk/player/stream-122.php')"><div class="num">🇹🇳 02</div> الوطنية التونسية 2</div>
+</div>
+
+<div class="ai-widget">
+    <div class="ai-button" onclick="toggleAIChat()">🤖</div>
+    <div class="ai-box" id="aiBox">
+        <div class="ai-header">🤖 مساعد Sportflix الذكي</div>
+        <div class="ai-messages" id="aiMessages">
+            <div class="msg bot">مرحباً بك خوي في موقع Sportflix! تبي تعرف قنوات البث أو تبحث عن نزال UFC؟ اسألني مباشرة!</div>
+        </div>
+        <div class="ai-input-area">
+            <input type="text" id="aiInput" placeholder="اكتب سؤالك هنا..." onkeypress="handleAIPress(event)">
+            <button onclick="sendAIMessage()">إرسال</button>
+        </div>
+    </div>
+</div>
+
+<div class="page-section" id="about"><h2>About</h2><p>منصة Sportflix تقدم تجربة مشاهدة القنوات الرياضية والنزالات بجودة عالية وبدون تقطيع.</p></div>
+<div class="page-section" id="contact"><h2>Contact</h2><p>تواصل معنا عبر منصات التواصل الاجتماعي الرسمية.</p></div>
+<div class="page-section" id="privacy"><h2>Privacy Policy</h2><p>نحترم خصوصية زوارنا تماماً ولا نجمع أي بيانات شخصية.</p></div>
+
+<div class="footer-social">
+    <p>تابعنا على مواقع التواصل الاجتماعي</p>
+    <a href="https://www.instagram.com/2l5l9/" target="_blank">📸 Instagram</a>
+    <a href="https://www.tiktok.com/@b4x_j1" target="_blank">🎵 TikTok</a>
+</div>
+
+<div class="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</div>
+
+<script>
+function changeChannel(channelName, url) {
+    document.getElementById('mainPlayer').src = url;
+    document.getElementById('playerBox').scrollIntoView({ behavior: 'smooth' });
+}
+
+/* كود سحب وعرض جدول المباريات الحقيقي من API-FOOTBALL */
+const API_KEY = "ضع_مفتاح_api_الخاص_بك_هنا"; // استبدله بمفتاحك من موقع api-football.com
+
+async function loadMatchesSchedule() {
+    const container = document.getElementById('matchListContainer');
+    
+    // بيانات تجريبية احترافية تظهر فوراً لحين وضع مفتاح الـ API الفعلي
+    const mockMatches = [
+        { home: "ريال مدريد", away: "برشلونة", time: "20:00", status: "LIVE", logoH: "https://media.api-sports.io/football/teams/541.png", logoA: "https://media.api-sports.io/football/teams/529.png" },
+        { home: "مانشستر سيتي", away: "ليفربورل", time: "17:30", status: "17:30", logoH: "https://media.api-sports.io/football/teams/50.png", logoA: "https://media.api-sports.io/football/teams/40.png" },
+        { home: "الجزائر", away: "تونس", time: "21:00", status: "21:00", logoH: "https://media.api-sports.io/football/teams/1530.png", logoA: "https://media.api-sports.io/football/teams/28.png" },
+        { home: "باريس سان جيرمان", away: "بايرن ميونخ", time: "21:00", status: "21:00", logoH: "https://media.api-sports.io/football/teams/85.png", logoA: "https://media.api-sports.io/football/teams/157.png" }
+    ];
+
+    if(API_KEY === "ضع_مفتاح_api_الخاص_بك_هنا") {
+        renderMatches(mockMatches);
+        return;
+    }
+
+    try {
+        const today = new Date().toISOString().split('T')[0];
+        const response = await fetch(`https://v3.api-football.com/fixtures?date=${today}`, {
+            method: "GET",
+            headers: {
+                "x-rapidapi-host": "v3.api-football.com",
+                "x-rapidapi-key": API_KEY
+            }
+        });
+        const data = await response.json();
+        if(data.response && data.response.length > 0) {
+            const formatted = data.response.slice(0, 15).map(f => ({
+                home: f.teams.home.name,
+                away: f.teams.away.name,
+                time: new Date(f.fixture.date).toLocaleTimeString('ar-DZ', {hour: '2-digit', minute:'2-digit', hour12:false}),
+                status: f.fixture.status.short === "1H" || f.fixture.status.short === "2H" ? "LIVE" : f.fixture.status.short,
+                logoH: f.teams.home.logo,
+                logoA: f.teams.away.logo
+            }));
+            renderMatches(formatted);
+        } else {
+            renderMatches(mockMatches);
+        }
+    } catch (error) {
+        renderMatches(mockMatches);
+    }
+}
+
+function renderMatches(matches) {
+    const container = document.getElementById('matchListContainer');
+    container.innerHTML = "";
+    matches.forEach(m => {
+        const isLive = m.status === "LIVE";
+        const item = document.createElement('div');
+        item.className = 'match-item';
+        item.innerHTML = `
+            <div class="match-teams">
+                <div class="match-team"><img src="${m.logoH}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/5323/5323814.png'"> ${m.home}</div>
+                <div class="match-team"><img src="${m.logoA}" onerror="this.src='https://cdn-icons-png.flaticon.com/512/5323/5323814.png'"> ${m.away}</div>
+            </div>
+            <div class="match-meta">
+                <div class="match-time">${m.time}</div>
+                <div class="match-status ${isLive ? 'live' : ''}">${isLive ? '• مباشر' : m.status}</div>
+            </div>
+        `;
+        container.appendChild(item);
+    });
+}
+
+window.onload = function() {
+    loadMatchesSchedule();
+}
+
+/* كود الـ AI Chatbot */
+function toggleAIChat() {
+    const aiBox = document.getElementById('aiBox');
+    aiBox.style.display = (aiBox.style.display === 'flex') ? 'none' : 'flex';
+}
+function handleAIPress(e) { if (e.key === 'Enter') sendAIMessage(); }
+function sendAIMessage() {
+    const input = document.getElementById('aiInput');
+    const txt = input.value.trim();
+    if (!txt) return;
+    const container = document.getElementById('aiMessages');
+    
+    const uMsg = document.createElement('div'); uMsg.className = 'msg user'; uMsg.innerText = txt;
+    container.appendChild(uMsg); input.value = ''; container.scrollTop = container.scrollHeight;
+
+    setTimeout(() => {
+        const bMsg = document.createElement('div'); bMsg.className = 'msg bot';
+        let r = "جميع قنوات بي إن سبورتس والقنوات العربية (الجزائر، تونس، المغرب) مرتبة في القائمة بالأسفل، وجدول المباريات يحدث تلقائياً خوي!";
+        if(txt.includes('ufc') || txt.includes('قتال')) r = "قنوات الـ UFC والـ WWE شغالة ومصلحة 100% في أول قسم فوق خوي العزيز!";
+        bMsg.innerText = r; container.appendChild(bMsg); container.scrollTop = container.scrollHeight;
+    }, 800);
+}
+</script>
+
+</body>
+</html>
